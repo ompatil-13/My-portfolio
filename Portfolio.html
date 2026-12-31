@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Om Patil | Cybersecurity Portfolio</title>
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Abril Fatface -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            abril: ['"Abril Fatface"', 'cursive'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      font-family: 'Inter', sans-serif;
+      background-color: #000000;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #d6d3d1;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Asynchronous vertical float for Technology icons */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(-9px); }
+      50%      { transform: translateY(9px); }
+    }
+    .float-icon {
+      animation: floatUpDown 3.6s ease-in-out infinite;
+    }
+    .tech-card:hover .float-icon {
+      animation-play-state: paused;
+    }
+
+    /* One-time scroll-in animations matching the reference site */
+    .reveal-title {
+      opacity: 0;
+      transform: translateY(-60px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-row {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-row.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden text-stone-300 antialiased">
+
+  <!-- Exact radial glow background from the reference site -->
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
+  </div>
+
+  <!-- Main Container (auto-populated from the 5 editable blocks below) -->
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <nav id="nav-section" class="flex items-center justify-between py-6"></nav>
+    <section id="hero-section" class="pb-4 lg:mb-36"></section>
+
+    <section class="pb-24">
+      <h2 class="reveal-title my-20 text-center text-4xl">Technologies</h2>
+      <div id="tech-list" class="reveal-row flex flex-wrap justify-center gap-8"></div>
+    </section>
+
+    <section class="pb-24">
+      <h2 class="reveal-title my-20 text-center text-4xl">Experience &amp; Projects</h2>
+      <div id="experience-list" class="max-w-4xl mx-auto"></div>
+    </section>
+
+    <section class="pb-24">
+      <h2 class="reveal-title my-20 text-center text-4xl">Coding Profiles</h2>
+      <div id="profiles-list" class="flex flex-wrap justify-center gap-8"></div>
+    </section>
+
+    <section class="pb-24">
+      <h2 class="reveal-title my-20 text-center text-4xl">Education</h2>
+      <div id="education-list" class="max-w-4xl mx-auto"></div>
+    </section>
+  </div>
+
+  <footer id="footer-section" class="py-6 text-center text-sm text-stone-400"></footer>
+
+
+  <script>
+    // =========================================================================
+    //  1. EDIT YOUR PROFILE, PHOTO, RESUME & LINKS HERE
+    // =========================================================================
+    const PROFILE = {
+      initials: "OP",
+      name: "Om Patil",
+      role: "Cybersecurity Analyst | Blue Team",
+      // Save your photo next to this HTML file as profile.jpg and change to "./profile.jpg"
+      photoUrl: "ProfilePhoto.jpeg",
+      // Save your resume PDF next to this HTML file and put its filename here
+      resumeUrl: "./Om_Patil_Cybersecurity_Resume.pdf",
+      linkedInUrl: "https://linkedin.com/in/om-patil30",
+      githubUrl: "https://github.com",
+      bio: `I am an aspiring cybersecurity analyst and final-year Electronics & Computer Engineering student focused on Blue Team operations, SOC monitoring, and network defense. Experienced with virtualized Kali Linux labs, packet inspection, SIEM log analysis, and Python security automation, I thrive on identifying vulnerabilities, hardening systems, and building practical defensive solutions.`,
+      footerText: "© 2026 Om Patil. Built for Cybersecurity & Defense Engineering."
+    };
+
+    // =========================================================================
+    //  2. EDIT YOUR TECHNOLOGIES HERE (Alternating colors, no blue clusters)
+    //     Just cut & paste any { ... } block to reorder!
+    // =========================================================================
+    const TECHNOLOGIES = [
+      {
+        name: "Kali Linux",
+        color: "#557C94",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.08-2.55 7.91-6 8.91-3.45-1-6-4.83-6-8.91V6.43l6-2.25z"/>
+                <path d="M9.5 11.5c1.5-2 3.5-2.5 5-2-.5 1.5-1.5 2.5-3 3 1.5.5 2.5 1.5 3 3-2-.5-3.5-1.5-5-4z"/>
+              </svg>`
+      },
+      {
+        name: "Burp Suite",
+        color: "#FF6633",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2zm1 15.5v-4.2l3.8-2.2-1.8-1-2 1.2V6.5l5 2.8v5.4l-5 2.8zm-2 0l-5-2.8V9.3l5-2.8v4.8l-2-1.2-1.8 1 3.8 2.2v4.2z"/>
+              </svg>`
+      },
+      {
+        name: "Wireshark",
+        color: "#1679A7",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M6 16c2-5 5-8 8-9-1 3 0 6 3 9"/>
+                <path d="M6 16h12"/>
+              </svg>`
+      },
+      {
+        name: "Splunk",
+        color: "#65A637",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 6l10 6-10 6"/>
+              </svg>`
+      },
+      {
+        name: "Nmap",
+        color: "#60A5FA",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+              </svg>`
+      },
+      {
+        name: "Git",
+        color: "#F05032",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.62 11.11l-8.73-8.73a1.3 1.3 0 0 0-1.84 0L9.22 4.21l2.31 2.31a1.54 1.54 0 0 1 1.95 1.96l2.22 2.22a1.54 1.54 0 1 1-.92.87l-2.08-2.08v5.46a1.54 1.54 0 1 1-1.27-.04V9.39a1.54 1.54 0 0 1-.84-2.02L8.31 5.09 2.38 11.02a1.3 1.3 0 0 0 0 1.84l8.73 8.73a1.3 1.3 0 0 0 1.84 0l8.67-8.64a1.3 1.3 0 0 0 0-1.84z"/>
+              </svg>`
+      },
+      {
+        name: "Wazuh",
+        color: "#00A9E0",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7l4 10 5-8 5 8 4-10"/>
+              </svg>`
+      },
+      {
+        name: "Linux / Bash",
+        color: "#E5E7EB",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9l3 3-3 3M12 15h5"/>
+              </svg>`
+      },
+      {
+        name: "Metasploit",
+        color: "#2596BE",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 4h16v8.5c0 4.8-3.6 8.3-8 9.5-4.4-1.2-8-4.7-8-9.5V4zm4 4v9l2-1.5v-4.2l2 2.2 2-2.2v4.2l2 1.5V8l-4 4.5L8 8z"/>
+              </svg>`
+      },
+      {
+        name: "Python",
+        color: "#3776AB",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2c-3.5 0-3.3 1.5-3.3 1.5v1.6h3.4v.5H7.2S5 5.4 5 8.9s1.9 3.4 1.9 3.4h1.1v-1.6s-.1-1.9 1.9-1.9h3.3s1.8 0 1.8-1.8V4.1S15.3 2 12 2zm-1.8 1.2a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2z"/>
+                <path fill="#FFD43B" d="M12 22c3.5 0 3.3-1.5 3.3-1.5v-1.6h-3.4v-.5h4.9s2.2.2 2.2-3.3-1.9-3.4-1.9-3.4h-1.1v1.6s.1 1.9-1.9 1.9h-3.3s-1.8 0-1.8 1.8v2.9S8.7 22 12 22zm1.8-1.2a.6.6 0 1 1 0-1.2.6.6 0 0 1 0-1.2z"/>
+              </svg>`
+      },
+      {
+        name: "Docker",
+        color: "#2496ED",
+        svg: `<svg class="w-[72px] h-[72px]" width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 6h2v2h-2V6zm-3 0h2v2h-2V6zm-3 3h2v2H7V9zm3 0h2v2h-2V9zm3 0h2v2h-2V9zm3 0h2v2h-2V9zm-6 3H7v-2H5v2c0 3.31 2.69 6 6 6h4c3.31 0 6-2.69 6-6 0-.55-.45-1-1-1h-2.5c-.28 0-.5.22-.5.5 0 .83-.67 1.5-1.5 1.5H10z"/>
+              </svg>`
+      }
+    ];
+
+    // =========================================================================
+    //  3. EDIT YOUR EXPERIENCE & PROJECTS HERE
+    //     Colors: "blue", "red", "green", "orange"
+    // =========================================================================
+    const EXPERIENCES = [
+      {
+        title: "Virtualized Cybersecurity Homelab",
+        subtitle: "Blue & Purple Team Practice",
+        date: "2026 - Present",
+        color: "blue",
+        points: [
+          "Configured an isolated Ubuntu host with snapshot-backed Kali Linux VMs for safe daily offensive and defensive security labs.",
+          "Performed packet capture analysis in Wireshark, host/port reconnaissance with Nmap, and web proxy testing with Burp Suite.",
+          "Practiced log monitoring and alert triage workflows with Splunk and Wazuh alongside Python scripting for basic automation."
+        ],
+        tags: ["Kali Linux", "Wireshark", "Nmap", "Splunk", "Wazuh", "Burp Suite"]
+      },
+      {
+        title: "DRDO",
+        subtitle: "Defense Robotics & Embedded Systems Intern",
+        date: "6-Month Internship (2026)",
+        color: "red",
+        points: [
+          "Built and tested defense-grade embedded systems combining Raspberry Pi, computer vision, and Arduino Uno control workflows.",
+          "Documented hardware-software interfaces, serial communication protocols, and system architecture diagrams under strict guidelines."
+        ],
+        tags: ["Linux", "Python", "Raspberry Pi", "Embedded C"]
+      },
+      {
+        title: "Offline Autonomous Recon Robot",
+        subtitle: "B.E. Major Project",
+        date: "2026 - Present",
+        color: "green",
+        points: [
+          "Engineered an offline, GPS-free reconnaissance rover using monocular Visual SLAM (MicroSLAM) on a Raspberry Pi 5.",
+          "Integrated 3 front-mounted ultrasonic sensors with an Arduino Uno for real-time obstacle avoidance across 5 detection zones."
+        ],
+        tags: ["Python", "Linux", "OpenCV", "UART / I2C"]
+      },
+      {
+        title: "Public Feedback Sentiment Analysis",
+        subtitle: "Full-Stack Web App",
+        date: "2026",
+        color: "orange",
+        points: [
+          "Developed a Flask REST API backend integrated with Google Cloud Natural Language API for automated sentiment scoring.",
+          "Built a responsive frontend dashboard and managed clean version control workflows with Git and containerization awareness."
+        ],
+        tags: ["Python", "Flask", "REST API", "Git"]
+      }
+    ];
+
+    // =========================================================================
+    //  4. EDIT YOUR CODING PROFILES HERE
+    // =========================================================================
+    const CODING_PROFILES = [
+      {
+        name: "TryHackMe",
+        url: "https://tryhackme.com",
+        color: "#88CC14",
+        svg: `<svg width="72" height="72" class="transition-transform hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C7.6 2 4 5.6 4 10c0 1.4.4 2.8 1 4-1.2.8-2 2.2-2 3.7C3 20.1 5 22 7.5 22h9c2.5 0 4.5-1.9 4.5-4.3 0-1.5-.8-2.9-2-3.7.6-1.2 1-2.6 1-4 0-4.4-3.6-8-8-8zm-1.5 14h3v2h-3v-2zm0-7h3v5h-3V9z"/>
+              </svg>`
+      },
+      {
+        name: "Hack The Box",
+        url: "https://www.hackthebox.com",
+        color: "#9FEF00",
+        svg: `<svg width="72" height="72" class="transition-transform hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+                <path d="M12 22V12M21 7l-9 5-9-5"/>
+              </svg>`
+      },
+      {
+        name: "LeetCode",
+        url: "https://leetcode.com",
+        color: "#FFA116",
+        svg: `<svg width="72" height="72" class="transition-transform hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+              </svg>`
+      },
+      {
+        name: "GitHub",
+        url: "https://github.com",
+        color: "#FFFFFF",
+        svg: `<svg width="72" height="72" class="transition-transform hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>`
+      }
+    ];
+
+    // =========================================================================
+    //  5. EDIT YOUR EDUCATION HERE
+    // =========================================================================
+    const EDUCATION = {
+      years: "2023 - 2027",
+      degree: "B.E. in Electronics and Computer Engineering",
+      place: "@ Final Year Undergraduate",
+      focusLabel: "Focus: ",
+      focusValue: "Network Security, Blue Team / SOC Operations & Embedded Systems"
+    };
+
+
+    // =========================================================================
+    //  AUTOMATIC PAGE BUILDER (No need to edit below this line)
+    // =========================================================================
+
+    // Nav
+    document.getElementById("nav-section").innerHTML = `
+      <div class="flex flex-shrink-0 items-center">
+        <a href="#" aria-label="Home">
+          <span class="text-4xl md:text-5xl font-abril text-white tracking-wider mx-2">${PROFILE.initials}</span>
+        </a>
+      </div>
+      <div class="m-8 flex items-center justify-center gap-4 text-2xl">
+        <a href="${PROFILE.linkedInUrl}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+           class="text-stone-300 transition-transform hover:scale-110">
+          <svg fill="currentColor" viewBox="0 0 448 512" height="1em" width="1em"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg>
+        </a>
+        <a href="${PROFILE.githubUrl}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+           class="text-stone-300 transition-transform hover:scale-110">
+          <svg fill="currentColor" viewBox="0 0 496 512" height="1em" width="1em"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"></path></svg>
+        </a>
+      </div>
+    `;
+
+    // Hero
+    document.getElementById("hero-section").innerHTML = `
+      <div class="flex flex-wrap lg:flex-row">
+        <div class="w-full lg:w-1/2 order-first lg:order-last">
+          <div class="flex justify-center lg:p-8">
+            <img src="${PROFILE.photoUrl}" alt="${PROFILE.name}"
+                 onerror="this.onerror=null;this.src='https://placehold.co/540x540/18181b/e4e4e7?text=Om+Patil';"
+                 class="border border-stone-900 rounded-3xl" style="object-fit: cover; aspect-ratio: 1 / 1; max-width: 540px; width: 100%;" />
+          </div>
+        </div>
+        <div class="w-full lg:w-1/2 order-last lg:order-first">
+          <div class="flex flex-col items-center lg:items-start mt-10">
+            <h1 class="pb-2 text-4xl tracking-tighter lg:text-8xl bg-gradient-to-r from-white via-stone-300 to-stone-600 bg-clip-text text-transparent font-semibold">
+              ${PROFILE.name}
+            </h1>
+            <span class="bg-gradient-to-r from-stone-300 to-stone-600 bg-clip-text text-3xl tracking-tight text-transparent">
+              ${PROFILE.role}
+            </span>
+            <p class="my-2 max-w-lg py-6 text-xl leading-relaxed tracking-tighter">
+              ${PROFILE.bio}
+            </p>
+            <a href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer" download
+               class="bg-white hover:bg-stone-200 transition-colors rounded-full p-4 text-sm text-stone-800 mb-10">
+              Download Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Technologies
+    document.getElementById("tech-list").innerHTML = TECHNOLOGIES.map((tech, index) => {
+      const duration = (3.2 + (index % 5) * 0.25).toFixed(2);
+      const delay = ((index % 4) * 0.35).toFixed(2);
+      return `
+        <div class="tech-card group relative p-4 hover:scale-110 transition-transform" style="cursor: pointer;">
+          <div class="float-icon" style="color: ${tech.color}; animation-duration: ${duration}s; animation-delay: ${delay}s;">
+            ${tech.svg}
+          </div>
+          <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 border border-stone-700 text-white text-sm px-2 py-1 rounded" style="white-space: nowrap; pointer-events: none;">
+            ${tech.name}
+          </span>
+        </div>
+      `;
+    }).join("");
+
+    // Experience & Projects
+    const COLORS = {
+      blue:   { border: "border-blue-600",   dot: "bg-blue-600" },
+      red:    { border: "border-red-600",    dot: "bg-red-600" },
+      green:  { border: "border-green-500",  dot: "bg-green-500" },
+      orange: { border: "border-orange-500", dot: "bg-orange-500" }
+    };
+
+    document.getElementById("experience-list").innerHTML = EXPERIENCES.map(item => {
+      const c = COLORS[item.color] || COLORS.blue;
+      const points = item.points.map(p => `
+        <div class="flex items-start mb-2">
+          <span class="mr-2 mt-1.5 text-stone-400">•</span>
+          <p class="leading-relaxed">${p}</p>
+        </div>
+      `).join("");
+      const tags = item.tags.map(t => `<span class="px-3 py-1 bg-stone-800 rounded-full text-sm">${t}</span>`).join("");
+      return `
+        <div class="mb-12 border-l-2 ${c.border} pl-8 relative">
+          <div class="absolute w-4 h-4 ${c.dot} rounded-full -left-2 top-2"></div>
+          <div class="flex flex-wrap items-center gap-4 mb-4">
+            <h3 class="text-3xl font-semibold">${item.title}</h3>
+            <h3 class="text-2xl font-semibold">| ${item.subtitle}</h3>
+            <span class="text-sm text-stone-400 py-1 leading-6">${item.date}</span>
+          </div>
+          <div class="text-stone-300 mb-4">${points}</div>
+          <div class="flex flex-wrap gap-2">${tags}</div>
+        </div>
+      `;
+    }).join("");
+
+    // Coding Profiles
+    document.getElementById("profiles-list").innerHTML = CODING_PROFILES.map(p => `
+      <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="group relative p-4" style="color: ${p.color};">
+        ${p.svg}
+        <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 border border-stone-700 text-white text-sm px-2 py-1 rounded" style="white-space: nowrap; pointer-events: none;">
+          ${p.name}
+        </span>
+      </a>
+    `).join("");
+
+    // Education
+    document.getElementById("education-list").innerHTML = `
+      <div class="mb-12 border-l-2 border-stone-700 pl-8 relative">
+        <div class="absolute w-4 h-4 bg-stone-700 rounded-full -left-2 top-2"></div>
+        <div class="flex flex-wrap items-center gap-4 mb-4">
+          <span class="text-sm text-stone-400">${EDUCATION.years}</span>
+          <h3 class="text-2xl font-semibold">${EDUCATION.degree}</h3>
+          <span class="text-stone-400">${EDUCATION.place}</span>
+        </div>
+        <div class="text-stone-300">
+          <p class="text-lg"><span class="font-semibold">${EDUCATION.focusLabel}</span>${EDUCATION.focusValue}</p>
+        </div>
+      </div>
+    `;
+
+    // Footer
+    document.getElementById("footer-section").textContent = PROFILE.footerText;
+
+    // One-time scroll reveal animation for titles & tech row
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal-title, .reveal-row").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
